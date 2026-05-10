@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f9fa; color: #212529; margin: 0; padding: 0; }
+        .container { max-width: 620px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 12px; box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; }
+        label { display: block; margin: 14px 0 6px; font-weight: 600; }
+        input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid #ced4da; border-radius: 6px; }
+        button { margin-top: 18px; padding: 12px 18px; border: none; border-radius: 8px; background: #007bff; color: white; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; padding: 16px; border-radius: 10px; background: #e9f7ef; color: #155724; }
+        .error { margin-top: 20px; padding: 16px; border-radius: 10px; background: #f8d7da; color: #721c24; }
+        .footer { margin-top: 24px; font-size: 14px; }
+        .download-link { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Diabetes Prediction</h1>
+        <p>Enter patient values and submit to predict diabetes risk using the trained logistic regression model.</p>
+        <form method="post">
+            <label for="Glucose">Glucose</label>
+            <input type="text" id="Glucose" name="Glucose" value="{{ values.Glucose }}" required>
+
+            <label for="BloodPressure">Blood Pressure</label>
+            <input type="text" id="BloodPressure" name="BloodPressure" value="{{ values.BloodPressure }}" required>
+
+            <label for="SkinThickness">Skin Thickness</label>
+            <input type="text" id="SkinThickness" name="SkinThickness" value="{{ values.SkinThickness }}" required>
+
+            <label for="Insulin">Insulin</label>
+            <input type="text" id="Insulin" name="Insulin" value="{{ values.Insulin }}" required>
+
+            <label for="BMI">BMI</label>
+            <input type="text" id="BMI" name="BMI" value="{{ values.BMI }}" required>
+
+            <label for="DiabetesPedigreeFunction">Diabetes Pedigree Function</label>
+            <input type="text" id="DiabetesPedigreeFunction" name="DiabetesPedigreeFunction" value="{{ values.DiabetesPedigreeFunction }}" required>
+
+            <label for="Age">Age</label>
+            <input type="text" id="Age" name="Age" value="{{ values.Age }}" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+            {% if result.error %}
+                <div class="error">{{ result.error }}</div>
+            {% else %}
+                <div class="result">
+                    <strong>Prediction:</strong> {{ result.label }}<br>
+                    <strong>Confidence:</strong> {{ result.probability }}
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <div class="footer">
+            <p><a href="/download-model" class="download-link">Download trained model</a></p>
+            <p>The model file is <code>diabetes_logistic_model.pkl</code> and the scaler file is <code>diabetes_scaler.pkl</code>.</p>
+        </div>
+    </div>
+</body>
+</html>
